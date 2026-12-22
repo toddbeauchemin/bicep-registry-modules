@@ -21,7 +21,7 @@ param fwPolicyName string
 
 var addressPrefix = '10.0.0.0/16'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2026-05-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -73,7 +73,7 @@ resource privateDNSZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   }
 }
 
-resource publicIP 'Microsoft.Network/publicIPAddresses@2024-05-01' = {
+resource publicIP 'Microsoft.Network/publicIPAddresses@2026-05-01' = {
   name: publicIPName
   location: location
   sku: {
@@ -95,7 +95,7 @@ resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2024-
   location: location
 }
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2026-05-15' = {
   name: keyVaultName
   location: location
   properties: {
@@ -146,7 +146,7 @@ resource certDeploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01'
   }
 }
 
-resource applicationGatewayWAFPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies@2024-05-01' = {
+resource applicationGatewayWAFPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies@2026-05-01' = {
   name: fwPolicyName
   location: location
   properties: {

@@ -26,7 +26,7 @@ For examples, please refer to the [Usage Examples](#usage-examples) section.
 | `Microsoft.Authorization/locks` | 2020-05-01 | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.authorization_locks.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Authorization/2020-05-01/locks)</li></ul> |
 | `Microsoft.Authorization/roleAssignments` | 2022-04-01 | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.authorization_roleassignments.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Authorization/2022-04-01/roleAssignments)</li></ul> |
 | `Microsoft.Insights/diagnosticSettings` | 2021-05-01-preview | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.insights_diagnosticsettings.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Insights/2021-05-01-preview/diagnosticSettings)</li></ul> |
-| `Microsoft.Network/applicationGateways` | 2025-05-01 | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.network_applicationgateways.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Network/2025-05-01/applicationGateways)</li></ul> |
+| `Microsoft.Network/applicationGateways` | 2026-05-01 | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.network_applicationgateways.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Network/2026-05-01/applicationGateways)</li></ul> |
 | `Microsoft.Network/privateEndpoints` | 2025-05-01 | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.network_privateendpoints.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Network/2025-05-01/privateEndpoints)</li></ul> |
 | `Microsoft.Network/privateEndpoints/privateDnsZoneGroups` | 2025-05-01 | <ul style="padding-left: 0px;"><li>[AzAdvertizer](https://www.azadvertizer.net/azresourcetypes/microsoft.network_privateendpoints_privatednszonegroups.html)</li><li>[Template reference](https://learn.microsoft.com/en-us/azure/templates/Microsoft.Network/2025-05-01/privateEndpoints/privateDnsZoneGroups)</li></ul> |
 
@@ -38,13 +38,494 @@ The following section provides usage examples for the module, which were used to
 
 >**Note**: To reference the module, please use the following syntax `br/public:avm/res/network/application-gateway:<version>`.
 
-- [Using only defaults](#example-1-using-only-defaults)
+- [Advanced routing](#example-1-advanced-routing)
 - [Using only defaults](#example-2-using-only-defaults)
-- [Using large parameter set](#example-3-using-large-parameter-set)
-- [Standard](#example-4-standard)
-- [WAF-aligned](#example-5-waf-aligned)
+- [Confidential Compute](#example-3-confidential-compute)
+- [Using only defaults](#example-4-using-only-defaults)
+- [Using large parameter set](#example-5-using-large-parameter-set)
+- [Standard](#example-6-standard)
+- [WAF-aligned](#example-7-waf-aligned)
 
-### Example 1: _Using only defaults_
+### Example 1: _Advanced routing_
+
+This instance deploys a Standard_v2 gateway with an advanced routing rule.
+
+You can find the full example and the setup of its dependencies in the deployment test folder path [/tests/e2e/advanced-routing]
+
+
+<details>
+
+<summary>via Bicep module</summary>
+
+```bicep
+module applicationGateway 'br/public:avm/res/network/application-gateway:<version>' = {
+  params: {
+    // Required parameters
+    name: '<name>'
+    // Non-required parameters
+    advancedRoutingConditionSets: [
+      {
+        name: 'versionHeader'
+        properties: {
+          routingConditions: [
+            {
+              conditionType: 'Header'
+              propertyName: 'X-App-Version'
+              propertyValues: [
+                'v2'
+              ]
+            }
+          ]
+        }
+      }
+    ]
+    advancedRoutingMaps: [
+      {
+        name: 'versionRouting'
+        properties: {
+          advancedRoutingRules: [
+            {
+              name: 'version2'
+              properties: {
+                advancedRoutingConditionSet: {
+                  id: '<id>'
+                }
+                priority: 100
+                redirectConfiguration: {
+                  id: '<id>'
+                }
+              }
+            }
+          ]
+          defaultRedirectConfiguration: {
+            id: '<id>'
+          }
+        }
+      }
+    ]
+    backendAddressPools: [
+      {
+        name: 'unusedBackend'
+      }
+    ]
+    backendHttpSettingsCollection: [
+      {
+        name: 'unusedBackendHttp'
+        properties: {
+          cookieBasedAffinity: 'Disabled'
+          port: 80
+          protocol: 'Http'
+        }
+      }
+    ]
+    disableDefaultServerHeaderInResponse: true
+    frontendIPConfigurations: [
+      {
+        name: 'frontendIp'
+        properties: {
+          publicIPAddress: {
+            id: '<id>'
+          }
+        }
+      }
+    ]
+    frontendPorts: [
+      {
+        name: 'http'
+        properties: {
+          port: 80
+        }
+      }
+    ]
+    gatewayIPConfigurations: [
+      {
+        name: 'gatewayIp'
+        properties: {
+          subnet: {
+            id: '<id>'
+          }
+        }
+      }
+    ]
+    httpListeners: [
+      {
+        name: 'http'
+        properties: {
+          frontendIPConfiguration: {
+            id: '<id>'
+          }
+          frontendPort: {
+            id: '<id>'
+          }
+          protocol: 'Http'
+        }
+      }
+    ]
+    location: '<location>'
+    redirectConfigurations: [
+      {
+        name: 'matched'
+        properties: {
+          redirectType: 'Found'
+          targetUrl: 'https://contoso.com/matched'
+        }
+      }
+      {
+        name: 'fallback'
+        properties: {
+          redirectType: 'Found'
+          targetUrl: 'https://contoso.com/fallback'
+        }
+      }
+    ]
+    requestRoutingRules: [
+      {
+        name: 'advanced'
+        properties: {
+          advancedRoutingMap: {
+            id: '<id>'
+          }
+          httpListener: {
+            id: '<id>'
+          }
+          priority: 100
+          ruleType: 'AdvancedRouting'
+        }
+      }
+    ]
+    sku: 'Standard_v2'
+  }
+}
+```
+
+</details>
+<p>
+
+<details>
+
+<summary>via JSON parameters file</summary>
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    // Required parameters
+    "name": {
+      "value": "<name>"
+    },
+    // Non-required parameters
+    "advancedRoutingConditionSets": {
+      "value": [
+        {
+          "name": "versionHeader",
+          "properties": {
+            "routingConditions": [
+              {
+                "conditionType": "Header",
+                "propertyName": "X-App-Version",
+                "propertyValues": [
+                  "v2"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "advancedRoutingMaps": {
+      "value": [
+        {
+          "name": "versionRouting",
+          "properties": {
+            "advancedRoutingRules": [
+              {
+                "name": "version2",
+                "properties": {
+                  "advancedRoutingConditionSet": {
+                    "id": "<id>"
+                  },
+                  "priority": 100,
+                  "redirectConfiguration": {
+                    "id": "<id>"
+                  }
+                }
+              }
+            ],
+            "defaultRedirectConfiguration": {
+              "id": "<id>"
+            }
+          }
+        }
+      ]
+    },
+    "backendAddressPools": {
+      "value": [
+        {
+          "name": "unusedBackend"
+        }
+      ]
+    },
+    "backendHttpSettingsCollection": {
+      "value": [
+        {
+          "name": "unusedBackendHttp",
+          "properties": {
+            "cookieBasedAffinity": "Disabled",
+            "port": 80,
+            "protocol": "Http"
+          }
+        }
+      ]
+    },
+    "disableDefaultServerHeaderInResponse": {
+      "value": true
+    },
+    "frontendIPConfigurations": {
+      "value": [
+        {
+          "name": "frontendIp",
+          "properties": {
+            "publicIPAddress": {
+              "id": "<id>"
+            }
+          }
+        }
+      ]
+    },
+    "frontendPorts": {
+      "value": [
+        {
+          "name": "http",
+          "properties": {
+            "port": 80
+          }
+        }
+      ]
+    },
+    "gatewayIPConfigurations": {
+      "value": [
+        {
+          "name": "gatewayIp",
+          "properties": {
+            "subnet": {
+              "id": "<id>"
+            }
+          }
+        }
+      ]
+    },
+    "httpListeners": {
+      "value": [
+        {
+          "name": "http",
+          "properties": {
+            "frontendIPConfiguration": {
+              "id": "<id>"
+            },
+            "frontendPort": {
+              "id": "<id>"
+            },
+            "protocol": "Http"
+          }
+        }
+      ]
+    },
+    "location": {
+      "value": "<location>"
+    },
+    "redirectConfigurations": {
+      "value": [
+        {
+          "name": "matched",
+          "properties": {
+            "redirectType": "Found",
+            "targetUrl": "https://contoso.com/matched"
+          }
+        },
+        {
+          "name": "fallback",
+          "properties": {
+            "redirectType": "Found",
+            "targetUrl": "https://contoso.com/fallback"
+          }
+        }
+      ]
+    },
+    "requestRoutingRules": {
+      "value": [
+        {
+          "name": "advanced",
+          "properties": {
+            "advancedRoutingMap": {
+              "id": "<id>"
+            },
+            "httpListener": {
+              "id": "<id>"
+            },
+            "priority": 100,
+            "ruleType": "AdvancedRouting"
+          }
+        }
+      ]
+    },
+    "sku": {
+      "value": "Standard_v2"
+    }
+  }
+}
+```
+
+</details>
+<p>
+
+<details>
+
+<summary>via Bicep parameters file</summary>
+
+```bicep-params
+using 'br/public:avm/res/network/application-gateway:<version>'
+
+// Required parameters
+param name = '<name>'
+// Non-required parameters
+param advancedRoutingConditionSets = [
+  {
+    name: 'versionHeader'
+    properties: {
+      routingConditions: [
+        {
+          conditionType: 'Header'
+          propertyName: 'X-App-Version'
+          propertyValues: [
+            'v2'
+          ]
+        }
+      ]
+    }
+  }
+]
+param advancedRoutingMaps = [
+  {
+    name: 'versionRouting'
+    properties: {
+      advancedRoutingRules: [
+        {
+          name: 'version2'
+          properties: {
+            advancedRoutingConditionSet: {
+              id: '<id>'
+            }
+            priority: 100
+            redirectConfiguration: {
+              id: '<id>'
+            }
+          }
+        }
+      ]
+      defaultRedirectConfiguration: {
+        id: '<id>'
+      }
+    }
+  }
+]
+param backendAddressPools = [
+  {
+    name: 'unusedBackend'
+  }
+]
+param backendHttpSettingsCollection = [
+  {
+    name: 'unusedBackendHttp'
+    properties: {
+      cookieBasedAffinity: 'Disabled'
+      port: 80
+      protocol: 'Http'
+    }
+  }
+]
+param disableDefaultServerHeaderInResponse = true
+param frontendIPConfigurations = [
+  {
+    name: 'frontendIp'
+    properties: {
+      publicIPAddress: {
+        id: '<id>'
+      }
+    }
+  }
+]
+param frontendPorts = [
+  {
+    name: 'http'
+    properties: {
+      port: 80
+    }
+  }
+]
+param gatewayIPConfigurations = [
+  {
+    name: 'gatewayIp'
+    properties: {
+      subnet: {
+        id: '<id>'
+      }
+    }
+  }
+]
+param httpListeners = [
+  {
+    name: 'http'
+    properties: {
+      frontendIPConfiguration: {
+        id: '<id>'
+      }
+      frontendPort: {
+        id: '<id>'
+      }
+      protocol: 'Http'
+    }
+  }
+]
+param location = '<location>'
+param redirectConfigurations = [
+  {
+    name: 'matched'
+    properties: {
+      redirectType: 'Found'
+      targetUrl: 'https://contoso.com/matched'
+    }
+  }
+  {
+    name: 'fallback'
+    properties: {
+      redirectType: 'Found'
+      targetUrl: 'https://contoso.com/fallback'
+    }
+  }
+]
+param requestRoutingRules = [
+  {
+    name: 'advanced'
+    properties: {
+      advancedRoutingMap: {
+        id: '<id>'
+      }
+      httpListener: {
+        id: '<id>'
+      }
+      priority: 100
+      ruleType: 'AdvancedRouting'
+    }
+  }
+]
+param sku = 'Standard_v2'
+```
+
+</details>
+<p>
+
+### Example 2: _Using only defaults_
 
 This instance deploys the module with the minimum set of required parameters.
 
@@ -356,7 +837,336 @@ param sku = 'Basic'
 </details>
 <p>
 
-### Example 2: _Using only defaults_
+### Example 3: _Confidential Compute_
+
+This instance deploys a Standard_v2 gateway with Confidential Compute (preview). Requires a supported region.
+
+You can find the full example and the setup of its dependencies in the deployment test folder path [/tests/e2e/confidential-compute]
+
+
+<details>
+
+<summary>via Bicep module</summary>
+
+```bicep
+module applicationGateway 'br/public:avm/res/network/application-gateway:<version>' = {
+  params: {
+    // Required parameters
+    name: '<name>'
+    // Non-required parameters
+    autoscaleMaxCapacity: 2
+    autoscaleMinCapacity: 0
+    backendAddressPools: [
+      {
+        name: 'backend'
+      }
+    ]
+    backendHttpSettingsCollection: [
+      {
+        name: 'backendHttp'
+        properties: {
+          cookieBasedAffinity: 'Disabled'
+          port: 80
+          protocol: 'Http'
+        }
+      }
+    ]
+    deploymentTier: 'Standard'
+    enableConfidentialCompute: true
+    frontendIPConfigurations: [
+      {
+        name: 'frontendIp'
+        properties: {
+          publicIPAddress: {
+            id: '<id>'
+          }
+        }
+      }
+    ]
+    frontendPorts: [
+      {
+        name: 'http'
+        properties: {
+          port: 80
+        }
+      }
+    ]
+    gatewayIPConfigurations: [
+      {
+        name: 'gatewayIp'
+        properties: {
+          subnet: {
+            id: '<id>'
+          }
+        }
+      }
+    ]
+    httpListeners: [
+      {
+        name: 'http'
+        properties: {
+          frontendIPConfiguration: {
+            id: '<id>'
+          }
+          frontendPort: {
+            id: '<id>'
+          }
+          protocol: 'Http'
+        }
+      }
+    ]
+    location: '<location>'
+    requestRoutingRules: [
+      {
+        name: 'http'
+        properties: {
+          backendAddressPool: {
+            id: '<id>'
+          }
+          backendHttpSettings: {
+            id: '<id>'
+          }
+          httpListener: {
+            id: '<id>'
+          }
+          priority: 100
+          ruleType: 'Basic'
+        }
+      }
+    ]
+    sku: 'Standard_v2'
+  }
+}
+```
+
+</details>
+<p>
+
+<details>
+
+<summary>via JSON parameters file</summary>
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    // Required parameters
+    "name": {
+      "value": "<name>"
+    },
+    // Non-required parameters
+    "autoscaleMaxCapacity": {
+      "value": 2
+    },
+    "autoscaleMinCapacity": {
+      "value": 0
+    },
+    "backendAddressPools": {
+      "value": [
+        {
+          "name": "backend"
+        }
+      ]
+    },
+    "backendHttpSettingsCollection": {
+      "value": [
+        {
+          "name": "backendHttp",
+          "properties": {
+            "cookieBasedAffinity": "Disabled",
+            "port": 80,
+            "protocol": "Http"
+          }
+        }
+      ]
+    },
+    "deploymentTier": {
+      "value": "Standard"
+    },
+    "enableConfidentialCompute": {
+      "value": true
+    },
+    "frontendIPConfigurations": {
+      "value": [
+        {
+          "name": "frontendIp",
+          "properties": {
+            "publicIPAddress": {
+              "id": "<id>"
+            }
+          }
+        }
+      ]
+    },
+    "frontendPorts": {
+      "value": [
+        {
+          "name": "http",
+          "properties": {
+            "port": 80
+          }
+        }
+      ]
+    },
+    "gatewayIPConfigurations": {
+      "value": [
+        {
+          "name": "gatewayIp",
+          "properties": {
+            "subnet": {
+              "id": "<id>"
+            }
+          }
+        }
+      ]
+    },
+    "httpListeners": {
+      "value": [
+        {
+          "name": "http",
+          "properties": {
+            "frontendIPConfiguration": {
+              "id": "<id>"
+            },
+            "frontendPort": {
+              "id": "<id>"
+            },
+            "protocol": "Http"
+          }
+        }
+      ]
+    },
+    "location": {
+      "value": "<location>"
+    },
+    "requestRoutingRules": {
+      "value": [
+        {
+          "name": "http",
+          "properties": {
+            "backendAddressPool": {
+              "id": "<id>"
+            },
+            "backendHttpSettings": {
+              "id": "<id>"
+            },
+            "httpListener": {
+              "id": "<id>"
+            },
+            "priority": 100,
+            "ruleType": "Basic"
+          }
+        }
+      ]
+    },
+    "sku": {
+      "value": "Standard_v2"
+    }
+  }
+}
+```
+
+</details>
+<p>
+
+<details>
+
+<summary>via Bicep parameters file</summary>
+
+```bicep-params
+using 'br/public:avm/res/network/application-gateway:<version>'
+
+// Required parameters
+param name = '<name>'
+// Non-required parameters
+param autoscaleMaxCapacity = 2
+param autoscaleMinCapacity = 0
+param backendAddressPools = [
+  {
+    name: 'backend'
+  }
+]
+param backendHttpSettingsCollection = [
+  {
+    name: 'backendHttp'
+    properties: {
+      cookieBasedAffinity: 'Disabled'
+      port: 80
+      protocol: 'Http'
+    }
+  }
+]
+param deploymentTier = 'Standard'
+param enableConfidentialCompute = true
+param frontendIPConfigurations = [
+  {
+    name: 'frontendIp'
+    properties: {
+      publicIPAddress: {
+        id: '<id>'
+      }
+    }
+  }
+]
+param frontendPorts = [
+  {
+    name: 'http'
+    properties: {
+      port: 80
+    }
+  }
+]
+param gatewayIPConfigurations = [
+  {
+    name: 'gatewayIp'
+    properties: {
+      subnet: {
+        id: '<id>'
+      }
+    }
+  }
+]
+param httpListeners = [
+  {
+    name: 'http'
+    properties: {
+      frontendIPConfiguration: {
+        id: '<id>'
+      }
+      frontendPort: {
+        id: '<id>'
+      }
+      protocol: 'Http'
+    }
+  }
+]
+param location = '<location>'
+param requestRoutingRules = [
+  {
+    name: 'http'
+    properties: {
+      backendAddressPool: {
+        id: '<id>'
+      }
+      backendHttpSettings: {
+        id: '<id>'
+      }
+      httpListener: {
+        id: '<id>'
+      }
+      priority: 100
+      ruleType: 'Basic'
+    }
+  }
+]
+param sku = 'Standard_v2'
+```
+
+</details>
+<p>
+
+### Example 4: _Using only defaults_
 
 This instance deploys the module with the minimum set of required parameters.
 
@@ -668,7 +1478,7 @@ param requestRoutingRules = [
 </details>
 <p>
 
-### Example 3: _Using large parameter set_
+### Example 5: _Using large parameter set_
 
 This instance deploys the module with most of its features enabled.
 
@@ -751,6 +1561,7 @@ module applicationGateway 'br/public:avm/res/network/application-gateway:<versio
         workspaceResourceId: '<workspaceResourceId>'
       }
     ]
+    disableDefaultServerHeaderInResponse: false
     enableHttp2: true
     enableTelemetry: '<enableTelemetry>'
     firewallPolicyResourceId: '<firewallPolicyResourceId>'
@@ -1198,6 +2009,9 @@ module applicationGateway 'br/public:avm/res/network/application-gateway:<versio
           "workspaceResourceId": "<workspaceResourceId>"
         }
       ]
+    },
+    "disableDefaultServerHeaderInResponse": {
+      "value": false
     },
     "enableHttp2": {
       "value": true
@@ -1675,6 +2489,7 @@ param diagnosticSettings = [
     workspaceResourceId: '<workspaceResourceId>'
   }
 ]
+param disableDefaultServerHeaderInResponse = false
 enableHttp2: true
 param enableTelemetry = '<enableTelemetry>'
 param firewallPolicyResourceId = '<firewallPolicyResourceId>'
@@ -2033,7 +2848,7 @@ param tags = {
 </details>
 <p>
 
-### Example 4: _Standard_
+### Example 6: _Standard_
 
 This instance deploys the module using the Standard_v2 sku.
 
@@ -2074,6 +2889,9 @@ module applicationGateway 'br/public:avm/res/network/application-gateway:<versio
         }
       }
     ]
+    deploymentTier: 'Standard'
+    disableDefaultServerHeaderInResponse: true
+    enableConfidentialCompute: false
     enableHttp2: true
     enableTelemetry: '<enableTelemetry>'
     frontendIPConfigurations: [
@@ -2288,6 +3106,15 @@ module applicationGateway 'br/public:avm/res/network/application-gateway:<versio
           }
         }
       ]
+    },
+    "deploymentTier": {
+      "value": "Standard"
+    },
+    "disableDefaultServerHeaderInResponse": {
+      "value": true
+    },
+    "enableConfidentialCompute": {
+      "value": false
     },
     "enableHttp2": {
       "value": true
@@ -2524,6 +3351,9 @@ param backendHttpSettingsCollection = [
     }
   }
 ]
+param deploymentTier = 'Standard'
+param disableDefaultServerHeaderInResponse = true
+param enableConfidentialCompute = false
 enableHttp2: true
 param enableTelemetry = '<enableTelemetry>'
 param frontendIPConfigurations = [
@@ -2695,7 +3525,7 @@ param tags = {
 </details>
 <p>
 
-### Example 5: _WAF-aligned_
+### Example 7: _WAF-aligned_
 
 This instance deploys the module in alignment with the best-practices of the Azure Well-Architected Framework.
 
@@ -3988,6 +4818,8 @@ param tags = {
 
 | Parameter | Type | Description |
 | :-- | :-- | :-- |
+| [`advancedRoutingConditionSets`](#parameter-advancedroutingconditionsets) | array | Advanced routing condition sets. Advanced routing is in preview. |
+| [`advancedRoutingMaps`](#parameter-advancedroutingmaps) | array | Advanced routing maps. Advanced routing is in preview. |
 | [`authenticationCertificates`](#parameter-authenticationcertificates) | array | Authentication certificates of the application gateway resource. |
 | [`autoscaleMaxCapacity`](#parameter-autoscalemaxcapacity) | int | Upper bound on number of Application Gateway capacity. |
 | [`autoscaleMinCapacity`](#parameter-autoscalemincapacity) | int | Lower bound on number of Application Gateway capacity. |
@@ -3997,7 +4829,10 @@ param tags = {
 | [`backendSettingsCollection`](#parameter-backendsettingscollection) | array | Backend settings of the application gateway resource. For default limits, see [Application Gateway limits](https://learn.microsoft.com/en-us/azure/azure-subscription-service-limits#application-gateway-limits). |
 | [`capacity`](#parameter-capacity) | int | The number of Application instances to be configured. |
 | [`customErrorConfigurations`](#parameter-customerrorconfigurations) | array | Custom error configurations of the application gateway resource. |
+| [`deploymentTier`](#parameter-deploymenttier) | string | Deployment tier for Standard_v2 or WAF_v2. Can only be selected at creation; changing tiers requires a new gateway. NetworkIsolated does not support Private Link. Accelerated is in preview with regional and feature restrictions, including no WAF, Private Link, FIPS or TCP/TLS proxy. See https://learn.microsoft.com/en-us/azure/application-gateway/deployment-tier. |
 | [`diagnosticSettings`](#parameter-diagnosticsettings) | array | The diagnostic settings of the service. If neither metrics nor logs are specified, all metrics & logs are configured by default. If only one of them is specified, the other one will not be configured. |
+| [`disableDefaultServerHeaderInResponse`](#parameter-disabledefaultserverheaderinresponse) | bool | Disable the default Application Gateway server header in responses. |
+| [`enableConfidentialCompute`](#parameter-enableconfidentialcompute) | bool | Enable Confidential Compute at gateway creation. Preview; supported on Standard_v2 and WAF_v2 with Standard or NetworkIsolated deployment tiers in supported regions. Cannot be enabled on an existing gateway. Additional charges apply. See https://learn.microsoft.com/en-us/azure/application-gateway/confidential-compute-overview. |
 | [`enableFips`](#parameter-enablefips) | bool | Whether FIPS is enabled on the application gateway resource. |
 | [`enableHttp2`](#parameter-enablehttp2) | bool | Whether HTTP2 is enabled on the application gateway resource. |
 | [`enableRequestBuffering`](#parameter-enablerequestbuffering) | bool | Enable request buffering. |
@@ -4046,6 +4881,20 @@ The resource ID of an associated firewall policy. Required if the SKU is 'WAF_v2
 
 - Required: No
 - Type: string
+
+### Parameter: `advancedRoutingConditionSets`
+
+Advanced routing condition sets. Advanced routing is in preview.
+
+- Required: No
+- Type: array
+
+### Parameter: `advancedRoutingMaps`
+
+Advanced routing maps. Advanced routing is in preview.
+
+- Required: No
+- Type: array
 
 ### Parameter: `authenticationCertificates`
 
@@ -4135,6 +4984,22 @@ Custom error configurations of the application gateway resource.
 - Required: No
 - Type: array
 - Default: `[]`
+
+### Parameter: `deploymentTier`
+
+Deployment tier for Standard_v2 or WAF_v2. Can only be selected at creation; changing tiers requires a new gateway. NetworkIsolated does not support Private Link. Accelerated is in preview with regional and feature restrictions, including no WAF, Private Link, FIPS or TCP/TLS proxy. See https://learn.microsoft.com/en-us/azure/application-gateway/deployment-tier.
+
+- Required: No
+- Type: string
+- Allowed:
+  ```Bicep
+  [
+    'Accelerated'
+    'Elastic'
+    'NetworkIsolated'
+    'Standard'
+  ]
+  ```
 
 ### Parameter: `diagnosticSettings`
 
@@ -4281,6 +5146,20 @@ Resource ID of the diagnostic log analytics workspace. For security reasons, it 
 
 - Required: No
 - Type: string
+
+### Parameter: `disableDefaultServerHeaderInResponse`
+
+Disable the default Application Gateway server header in responses.
+
+- Required: No
+- Type: bool
+
+### Parameter: `enableConfidentialCompute`
+
+Enable Confidential Compute at gateway creation. Preview; supported on Standard_v2 and WAF_v2 with Standard or NetworkIsolated deployment tiers in supported regions. Cannot be enabled on an existing gateway. Additional charges apply. See https://learn.microsoft.com/en-us/azure/application-gateway/confidential-compute-overview.
+
+- Required: No
+- Type: bool
 
 ### Parameter: `enableFips`
 

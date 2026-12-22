@@ -32,7 +32,7 @@ param namePrefix string = '#_namePrefix_#'
 
 // General resources
 // =================
-resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-11-01' = {
+resource resourceGroup 'Microsoft.Resources/resourceGroups@2025-04-01' = {
   name: resourceGroupName
   location: resourceLocation
 }
@@ -65,6 +65,8 @@ module testDeployment '../../../main.bicep' = [
       location: resourceLocation
       enableTelemetry: enableTelemetry
       name: appGWName
+      deploymentTier: 'Standard'
+      enableConfidentialCompute: false
       backendAddressPools: [
         {
           name: 'appServiceBackendPool'
@@ -89,6 +91,7 @@ module testDeployment '../../../main.bicep' = [
           }
         }
       ]
+      disableDefaultServerHeaderInResponse: true
       enableHttp2: true
       frontendIPConfigurations: [
         {

@@ -9,7 +9,7 @@ param virtualNetworkName string
 
 var addressPrefix = '10.0.0.0/16'
 
-resource publicIP 'Microsoft.Network/publicIPAddresses@2024-05-01' = {
+resource publicIP 'Microsoft.Network/publicIPAddresses@2026-05-01' = {
   name: publicIPName
   location: location
   sku: {
@@ -26,7 +26,7 @@ resource publicIP 'Microsoft.Network/publicIPAddresses@2024-05-01' = {
   ]
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2026-05-01' = {
   name: virtualNetworkName
   location: location
   properties: {

@@ -5,8 +5,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.44.1.10279",
-      "templateHash": "12687058801805724851"
+      "version": "0.50.24.23643",
+      "templateHash": "10932367792624264566"
     },
     "name": "Network Application Gateways",
     "description": "This module deploys a Network Application Gateway."
@@ -607,11 +607,31 @@
         "description": "Optional. The managed identity definition for this resource."
       }
     },
+    "advancedRoutingConditionSets": {
+      "type": "array",
+      "metadata": {
+        "__bicep_resource_derived_type!": {
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/advancedRoutingConditionSets"
+        },
+        "description": "Optional. Advanced routing condition sets. Advanced routing is in preview."
+      },
+      "nullable": true
+    },
+    "advancedRoutingMaps": {
+      "type": "array",
+      "metadata": {
+        "__bicep_resource_derived_type!": {
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/advancedRoutingMaps"
+        },
+        "description": "Optional. Advanced routing maps. Advanced routing is in preview."
+      },
+      "nullable": true
+    },
     "authenticationCertificates": {
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/authenticationCertificates"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/authenticationCertificates"
         },
         "description": "Optional. Authentication certificates of the application gateway resource."
       },
@@ -635,7 +655,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/backendAddressPools"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/backendAddressPools"
         },
         "description": "Optional. Backend address pool of the application gateway resource."
       },
@@ -645,7 +665,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/backendHttpSettingsCollection"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/backendHttpSettingsCollection"
         },
         "description": "Optional. Backend http settings of the application gateway resource."
       },
@@ -655,11 +675,44 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/customErrorConfigurations"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/customErrorConfigurations"
         },
         "description": "Optional. Custom error configurations of the application gateway resource."
       },
       "defaultValue": []
+    },
+    "deploymentTier": {
+      "type": "string",
+      "metadata": {
+        "__bicep_resource_derived_type!": {
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/deploymentTier"
+        },
+        "description": "Optional. Deployment tier for Standard_v2 or WAF_v2. Can only be selected at creation; changing tiers requires a new gateway. NetworkIsolated does not support Private Link. Accelerated is in preview with regional and feature restrictions, including no WAF, Private Link, FIPS or TCP/TLS proxy. See https://learn.microsoft.com/en-us/azure/application-gateway/deployment-tier."
+      },
+      "nullable": true,
+      "allowedValues": [
+        "Standard",
+        "NetworkIsolated",
+        "Accelerated",
+        "Elastic"
+      ]
+    },
+    "disableDefaultServerHeaderInResponse": {
+      "type": "bool",
+      "nullable": true,
+      "metadata": {
+        "description": "Optional. Disable the default Application Gateway server header in responses."
+      }
+    },
+    "enableConfidentialCompute": {
+      "type": "bool",
+      "metadata": {
+        "__bicep_resource_derived_type!": {
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/enableConfidentialCompute"
+        },
+        "description": "Optional. Enable Confidential Compute at gateway creation. Preview; supported on Standard_v2 and WAF_v2 with Standard or NetworkIsolated deployment tiers in supported regions. Cannot be enabled on an existing gateway. Additional charges apply. See https://learn.microsoft.com/en-us/azure/application-gateway/confidential-compute-overview."
+      },
+      "nullable": true
     },
     "enableFips": {
       "type": "bool",
@@ -686,7 +739,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/frontendIPConfigurations"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/frontendIPConfigurations"
         },
         "description": "Optional. Frontend IP addresses of the application gateway resource."
       },
@@ -696,7 +749,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/frontendPorts"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/frontendPorts"
         },
         "description": "Optional. Frontend ports of the application gateway resource."
       },
@@ -706,7 +759,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/gatewayIPConfigurations"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/gatewayIPConfigurations"
         },
         "description": "Optional. Subnets of the application gateway resource."
       },
@@ -730,7 +783,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/entraJWTValidationConfigs"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/entraJWTValidationConfigs"
         },
         "description": "Optional. Entra JWT validation configurations."
       },
@@ -740,7 +793,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/httpListeners"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/httpListeners"
         },
         "description": "Optional. Http listeners of the application gateway resource."
       },
@@ -750,7 +803,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/loadDistributionPolicies"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/loadDistributionPolicies"
         },
         "description": "Optional. Load distribution policies of the application gateway resource."
       },
@@ -770,7 +823,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/privateLinkConfigurations"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/privateLinkConfigurations"
         },
         "description": "Optional. PrivateLink configurations on application gateway."
       },
@@ -780,7 +833,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/probes"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/probes"
         },
         "description": "Optional. Probes of the application gateway resource."
       },
@@ -790,7 +843,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/redirectConfigurations"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/redirectConfigurations"
         },
         "description": "Optional. Redirect configurations of the application gateway resource."
       },
@@ -800,7 +853,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/requestRoutingRules"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/requestRoutingRules"
         },
         "description": "Optional. Request routing rules of the application gateway resource."
       },
@@ -810,7 +863,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/rewriteRuleSets"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/rewriteRuleSets"
         },
         "description": "Optional. Rewrite rules for the application gateway resource."
       },
@@ -841,7 +894,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/sslCertificates"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/sslCertificates"
         },
         "description": "Optional. SSL certificates of the application gateway resource."
       },
@@ -851,7 +904,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/sslPolicy/properties/cipherSuites"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/sslPolicy/properties/cipherSuites"
         },
         "description": "Optional. Ssl cipher suites to be enabled in the specified order to application gateway."
       },
@@ -904,7 +957,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/sslProfiles"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/sslProfiles"
         },
         "description": "Optional. SSL profiles of the application gateway resource."
       },
@@ -914,7 +967,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/trustedClientCertificates"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/trustedClientCertificates"
         },
         "description": "Optional. Trusted client certificates of the application gateway resource."
       },
@@ -924,7 +977,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/trustedRootCertificates"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/trustedRootCertificates"
         },
         "description": "Optional. Trusted Root certificates of the application gateway resource."
       },
@@ -934,7 +987,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/urlPathMaps"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/urlPathMaps"
         },
         "description": "Optional. URL path map of the application gateway resource."
       },
@@ -990,7 +1043,7 @@
       "type": "object",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/tags"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/tags"
         },
         "description": "Optional. Resource tags."
       },
@@ -1000,7 +1053,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/backendSettingsCollection"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/backendSettingsCollection"
         },
         "description": "Optional. Backend settings of the application gateway resource. For default limits, see [Application Gateway limits](https://learn.microsoft.com/en-us/azure/azure-subscription-service-limits#application-gateway-limits)."
       },
@@ -1010,7 +1063,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/listeners"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/listeners"
         },
         "description": "Optional. Listeners of the application gateway resource. For default limits, see [Application Gateway limits](https://learn.microsoft.com/en-us/azure/azure-subscription-service-limits#application-gateway-limits)."
       },
@@ -1020,7 +1073,7 @@
       "type": "array",
       "metadata": {
         "__bicep_resource_derived_type!": {
-          "source": "Microsoft.Network/applicationGateways@2025-05-01#properties/properties/properties/routingRules"
+          "source": "Microsoft.Network/applicationGateways@2026-05-01#properties/properties/properties/routingRules"
         },
         "description": "Optional. Routing rules of the application gateway resource."
       },
@@ -1077,12 +1130,12 @@
     },
     "applicationGateway": {
       "type": "Microsoft.Network/applicationGateways",
-      "apiVersion": "2025-05-01",
+      "apiVersion": "2026-05-01",
       "name": "[parameters('name')]",
       "location": "[parameters('location')]",
       "tags": "[parameters('tags')]",
       "identity": "[variables('identity')]",
-      "properties": "[union(createObject('authenticationCertificates', parameters('authenticationCertificates'), 'autoscaleConfiguration', if(and(greater(parameters('autoscaleMaxCapacity'), 0), greaterOrEquals(parameters('autoscaleMinCapacity'), 0)), createObject('maxCapacity', parameters('autoscaleMaxCapacity'), 'minCapacity', parameters('autoscaleMinCapacity')), null()), 'backendAddressPools', parameters('backendAddressPools'), 'backendHttpSettingsCollection', parameters('backendHttpSettingsCollection'), 'backendSettingsCollection', parameters('backendSettingsCollection'), 'customErrorConfigurations', parameters('customErrorConfigurations'), 'enableHttp2', parameters('enableHttp2'), 'entraJWTValidationConfigs', parameters('entraJWTValidationConfigs'), 'firewallPolicy', if(and(equals(parameters('sku'), 'WAF_v2'), not(empty(parameters('firewallPolicyResourceId')))), createObject('id', parameters('firewallPolicyResourceId')), null()), 'forceFirewallPolicyAssociation', and(equals(parameters('sku'), 'WAF_v2'), not(empty(parameters('firewallPolicyResourceId')))), 'frontendIPConfigurations', parameters('frontendIPConfigurations'), 'frontendPorts', parameters('frontendPorts'), 'gatewayIPConfigurations', parameters('gatewayIPConfigurations'), 'globalConfiguration', if(endsWith(parameters('sku'), 'v2'), createObject('enableRequestBuffering', parameters('enableRequestBuffering'), 'enableResponseBuffering', parameters('enableResponseBuffering')), null()), 'httpListeners', parameters('httpListeners'), 'loadDistributionPolicies', parameters('loadDistributionPolicies'), 'listeners', parameters('listeners'), 'privateLinkConfigurations', parameters('privateLinkConfigurations'), 'probes', parameters('probes'), 'redirectConfigurations', parameters('redirectConfigurations'), 'requestRoutingRules', parameters('requestRoutingRules'), 'routingRules', parameters('routingRules'), 'rewriteRuleSets', parameters('rewriteRuleSets'), 'sku', createObject('name', parameters('sku'), 'tier', parameters('sku'), 'capacity', if(and(greater(parameters('autoscaleMaxCapacity'), 0), greaterOrEquals(parameters('autoscaleMinCapacity'), 0)), null(), parameters('capacity'))), 'sslCertificates', parameters('sslCertificates'), 'sslPolicy', if(not(equals(parameters('sslPolicyType'), 'Predefined')), createObject('cipherSuites', parameters('sslPolicyCipherSuites'), 'minProtocolVersion', parameters('sslPolicyMinProtocolVersion'), 'policyName', if(empty(parameters('sslPolicyName')), null(), parameters('sslPolicyName')), 'policyType', parameters('sslPolicyType')), createObject('policyName', if(empty(parameters('sslPolicyName')), null(), parameters('sslPolicyName')), 'policyType', parameters('sslPolicyType'))), 'sslProfiles', parameters('sslProfiles'), 'trustedClientCertificates', parameters('trustedClientCertificates'), 'trustedRootCertificates', parameters('trustedRootCertificates'), 'urlPathMaps', parameters('urlPathMaps')), if(parameters('enableFips'), createObject('enableFips', parameters('enableFips')), createObject()))]",
+      "properties": "[union(createObject('authenticationCertificates', parameters('authenticationCertificates'), 'autoscaleConfiguration', if(and(greater(parameters('autoscaleMaxCapacity'), 0), greaterOrEquals(parameters('autoscaleMinCapacity'), 0)), createObject('maxCapacity', parameters('autoscaleMaxCapacity'), 'minCapacity', parameters('autoscaleMinCapacity')), null()), 'backendAddressPools', parameters('backendAddressPools'), 'backendHttpSettingsCollection', parameters('backendHttpSettingsCollection'), 'backendSettingsCollection', parameters('backendSettingsCollection'), 'customErrorConfigurations', parameters('customErrorConfigurations'), 'enableHttp2', parameters('enableHttp2'), 'entraJWTValidationConfigs', parameters('entraJWTValidationConfigs'), 'firewallPolicy', if(and(equals(parameters('sku'), 'WAF_v2'), not(empty(parameters('firewallPolicyResourceId')))), createObject('id', parameters('firewallPolicyResourceId')), null()), 'forceFirewallPolicyAssociation', and(equals(parameters('sku'), 'WAF_v2'), not(empty(parameters('firewallPolicyResourceId')))), 'frontendIPConfigurations', parameters('frontendIPConfigurations'), 'frontendPorts', parameters('frontendPorts'), 'gatewayIPConfigurations', parameters('gatewayIPConfigurations'), 'globalConfiguration', if(or(endsWith(parameters('sku'), 'v2'), not(equals(parameters('disableDefaultServerHeaderInResponse'), null()))), union(if(endsWith(parameters('sku'), 'v2'), createObject('enableRequestBuffering', parameters('enableRequestBuffering'), 'enableResponseBuffering', parameters('enableResponseBuffering')), createObject()), if(not(equals(parameters('disableDefaultServerHeaderInResponse'), null())), createObject('disableDefaultServerHeaderInResponse', parameters('disableDefaultServerHeaderInResponse')), createObject())), null()), 'httpListeners', parameters('httpListeners'), 'loadDistributionPolicies', parameters('loadDistributionPolicies'), 'listeners', parameters('listeners'), 'privateLinkConfigurations', parameters('privateLinkConfigurations'), 'probes', parameters('probes'), 'redirectConfigurations', parameters('redirectConfigurations'), 'requestRoutingRules', parameters('requestRoutingRules'), 'routingRules', parameters('routingRules'), 'rewriteRuleSets', parameters('rewriteRuleSets'), 'sku', createObject('name', parameters('sku'), 'tier', parameters('sku'), 'capacity', if(and(greater(parameters('autoscaleMaxCapacity'), 0), greaterOrEquals(parameters('autoscaleMinCapacity'), 0)), null(), parameters('capacity'))), 'sslCertificates', parameters('sslCertificates'), 'sslPolicy', if(not(equals(parameters('sslPolicyType'), 'Predefined')), createObject('cipherSuites', parameters('sslPolicyCipherSuites'), 'minProtocolVersion', parameters('sslPolicyMinProtocolVersion'), 'policyName', if(empty(parameters('sslPolicyName')), null(), parameters('sslPolicyName')), 'policyType', parameters('sslPolicyType')), createObject('policyName', if(empty(parameters('sslPolicyName')), null(), parameters('sslPolicyName')), 'policyType', parameters('sslPolicyType'))), 'sslProfiles', parameters('sslProfiles'), 'trustedClientCertificates', parameters('trustedClientCertificates'), 'trustedRootCertificates', parameters('trustedRootCertificates'), 'urlPathMaps', parameters('urlPathMaps')), if(not(equals(parameters('deploymentTier'), null())), createObject('deploymentTier', parameters('deploymentTier')), createObject()), if(not(equals(parameters('enableConfidentialCompute'), null())), createObject('enableConfidentialCompute', parameters('enableConfidentialCompute')), createObject()), if(not(equals(parameters('advancedRoutingConditionSets'), null())), createObject('advancedRoutingConditionSets', parameters('advancedRoutingConditionSets')), createObject()), if(not(equals(parameters('advancedRoutingMaps'), null())), createObject('advancedRoutingMaps', parameters('advancedRoutingMaps')), createObject()), if(parameters('enableFips'), createObject('enableFips', parameters('enableFips')), createObject()))]",
       "zones": "[map(parameters('availabilityZones'), lambda('zone', format('{0}', lambdaVariables('zone'))))]"
     },
     "applicationGateway_lock": {
@@ -1861,7 +1914,7 @@
       "metadata": {
         "description": "The location the resource was deployed into."
       },
-      "value": "[reference('applicationGateway', '2025-05-01', 'full').location]"
+      "value": "[reference('applicationGateway', '2026-05-01', 'full').location]"
     },
     "privateEndpoints": {
       "type": "array",
