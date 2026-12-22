@@ -3351,7 +3351,10 @@ param backendHttpSettingsCollection = [
     }
   }
 ]
-enableHttp2: true
+param deploymentTier = 'Standard'
+param disableDefaultServerHeaderInResponse = true
+param enableConfidentialCompute = false
+param enableHttp2: true
 param enableTelemetry = '<enableTelemetry>'
 param frontendIPConfigurations = [
   {
