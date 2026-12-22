@@ -1884,7 +1884,7 @@ module applicationGateway 'br/public:avm/res/network/application-gateway:<versio
     ]
     roleAssignments: [
       {
-        name: '97fc1da9-bfe4-409d-b17a-da9a82fad0d0'
+        name: '<name>'
         principalId: '<principalId>'
         principalType: 'ServicePrincipal'
         roleDefinitionIdOrName: 'Network Contributor'
@@ -2368,7 +2368,7 @@ module applicationGateway 'br/public:avm/res/network/application-gateway:<versio
     "roleAssignments": {
       "value": [
         {
-          "name": "97fc1da9-bfe4-409d-b17a-da9a82fad0d0",
+          "name": "<name>",
           "principalId": "<principalId>",
           "principalType": "ServicePrincipal",
           "roleDefinitionIdOrName": "Network Contributor"
@@ -2490,7 +2490,7 @@ param diagnosticSettings = [
   }
 ]
 param disableDefaultServerHeaderInResponse = false
-enableHttp2: true
+param enableHttp2: true
 param enableTelemetry = '<enableTelemetry>'
 param firewallPolicyResourceId = '<firewallPolicyResourceId>'
 param frontendIPConfigurations = [
@@ -2812,7 +2812,7 @@ param rewriteRuleSets = [
 ]
 param roleAssignments = [
   {
-    name: '97fc1da9-bfe4-409d-b17a-da9a82fad0d0'
+    name: '<name>'
     principalId: '<principalId>'
     principalType: 'ServicePrincipal'
     roleDefinitionIdOrName: 'Network Contributor'
@@ -3351,9 +3351,6 @@ param backendHttpSettingsCollection = [
     }
   }
 ]
-param deploymentTier = 'Standard'
-param disableDefaultServerHeaderInResponse = true
-param enableConfidentialCompute = false
 enableHttp2: true
 param enableTelemetry = '<enableTelemetry>'
 param frontendIPConfigurations = [
@@ -3531,6 +3528,11 @@ This instance deploys the module in alignment with the best-practices of the Azu
 
 You can find the full example and the setup of its dependencies in the deployment test folder path [/tests/e2e/waf-aligned]
 
+> **Note**: This test is skipped from the CI deployment validation due to the presence of a `.e2eignore` file in the test folder. The reason for skipping the deployment is:
+```text
+Temporarily excluded: the initial gateway PUT failed with UpdateGatewayInProgress. Scoped activity showed one initial PUT and no idempotency deployment; the underlying cause is unproven and this is not a confirmed capacity failure.
+Evidence: https://github.com/Azure/bicep-registry-modules/actions/runs/43426915231/job/131901259795
+```
 
 <details>
 
@@ -4465,7 +4467,7 @@ param diagnosticSettings = [
     workspaceResourceId: '<workspaceResourceId>'
   }
 ]
-enableHttp2: true
+param enableHttp2 = true
 param enableTelemetry = '<enableTelemetry>'
 param firewallPolicyResourceId = '<firewallPolicyResourceId>'
 param frontendIPConfigurations = [
@@ -5923,6 +5925,69 @@ SSL certificates of the application gateway resource.
 - Required: No
 - Type: array
 - Default: `[]`
+
+**Optional parameters**
+
+| Parameter | Type | Description |
+| :-- | :-- | :-- |
+| [`id`](#parameter-sslcertificatesid) | string | Resource ID. |
+| [`name`](#parameter-sslcertificatesname) | string | Name of the SSL certificate that is unique within an Application Gateway. |
+| [`properties`](#parameter-sslcertificatesproperties) | object | Properties of the SSL certificate. |
+
+### Parameter: `sslCertificates.id`
+
+Resource ID.
+
+- Required: No
+- Type: string
+
+### Parameter: `sslCertificates.name`
+
+Name of the SSL certificate that is unique within an Application Gateway.
+
+- Required: No
+- Type: string
+
+### Parameter: `sslCertificates.properties`
+
+Properties of the SSL certificate.
+
+- Required: No
+- Type: object
+
+**Conditional parameters**
+
+| Parameter | Type | Description |
+| :-- | :-- | :-- |
+| [`data`](#parameter-sslcertificatespropertiesdata) | securestring | Base-64 encoded PFX certificate. Required if `keyVaultSecretId` is not provided. |
+| [`keyVaultSecretId`](#parameter-sslcertificatespropertieskeyvaultsecretid) | string | Secret ID of a (base-64 encoded unencrypted PFX) secret or certificate object stored in Key Vault. Required if `data` is not provided. |
+
+**Optional parameters**
+
+| Parameter | Type | Description |
+| :-- | :-- | :-- |
+| [`password`](#parameter-sslcertificatespropertiespassword) | securestring | Password for the PFX file specified in `data`. |
+
+### Parameter: `sslCertificates.properties.data`
+
+Base-64 encoded PFX certificate. Required if `keyVaultSecretId` is not provided.
+
+- Required: No
+- Type: securestring
+
+### Parameter: `sslCertificates.properties.keyVaultSecretId`
+
+Secret ID of a (base-64 encoded unencrypted PFX) secret or certificate object stored in Key Vault. Required if `data` is not provided.
+
+- Required: No
+- Type: string
+
+### Parameter: `sslCertificates.properties.password`
+
+Password for the PFX file specified in `data`.
+
+- Required: No
+- Type: securestring
 
 ### Parameter: `sslPolicyCipherSuites`
 

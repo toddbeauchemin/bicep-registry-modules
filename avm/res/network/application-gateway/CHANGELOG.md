@@ -1,7 +1,6 @@
 # Changelog
 
 The latest version of the changelog can be found [here](https://github.com/Azure/bicep-registry-modules/blob/main/avm/res/network/application-gateway/CHANGELOG.md).
-
 ## 0.12.0
 
 ### Changes
@@ -10,6 +9,16 @@ The latest version of the changelog can be found [here](https://github.com/Azure
 - Updated API versions for resource groups, virtual networks, public IP addresses, WAF policies, and Key Vaults in the end-to-end test templates.
 - Added advanced routing condition sets and maps and the option to disable the default server header.
 - Added optional deployment tier selection and Confidential Compute support with creation-time and preview restrictions documented.
+
+### Breaking Changes
+
+- None
+
+## 0.11.0
+
+### Changes
+
+- Exported `sslCertificateType` with `@secure()` on `properties.data` and `properties.password` and typed `sslCertificates` as `sslCertificateType[]` so inline PFX payloads and passwords are not stored in plaintext in deployment inputs while preserving optional fields from the resource schema.
 
 ### Breaking Changes
 
